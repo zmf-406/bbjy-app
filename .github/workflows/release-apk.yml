@@ -1,0 +1,37 @@
+name: release-apk
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/release-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download APK from CDN
+        run: |
+          mkdir -p dist
+          curl -fL --retry 6 --retry-delay 3 "https://aka.doubaocdn.com/s/PHJs8Bq7wf" -o dist/bbjy-v2.0.1.apk
+          ls -l dist/bbjy-v2.0.1.apk
+          echo "3de3c58a49ca35e43967eeb05fc4a38fc2f6506a47e1137477d232022538eb94  dist/bbjy-v2.0.1.apk" | sha256sum -c -
+
+      - name: Publish GitHub Release v2.0.1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v2.0.1 >/dev/null 2>&1; then
+            gh release upload v2.0.1 dist/bbjy-v2.0.1.apk --clobber
+          else
+            gh release create v2.0.1 dist/bbjy-v2.0.1.apk \
+              --title "贝贝加油 V2.0.1" \
+              --notes "贝贝加油 V2.0.1 三端合一 Android 安装包（内置离线题库与数据库，三个测试账号）。SHA-256: 3de3c58a49ca35e43967eeb05fc4a38fc2f6506a47e1137477d232022538eb94"
+          fi
