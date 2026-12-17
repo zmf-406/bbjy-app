@@ -20,18 +20,18 @@ jobs:
       - name: Download APK from CDN
         run: |
           mkdir -p dist
-          curl -fL --retry 6 --retry-delay 3 "https://aka.doubaocdn.com/s/IuY6G3Uk34" -o dist/bbjy-v2.0.2.apk
-          ls -l dist/bbjy-v2.0.2.apk
-          echo "4d5efb4aa27b17345df0de917d1d89ff61ad370282d307d6f5b9c545ee549657  dist/bbjy-v2.0.2.apk" | sha256sum -c -
+          curl -fL --retry 6 --retry-delay 3 "https://aka.doubaocdn.com/s/RMDXYnZDV5" -o dist/bbjy-v2.0.3.apk
+          ls -l dist/bbjy-v2.0.3.apk
+          echo "9189110c55314b912f3d62a2d6b5cb89159bbd8c12d384cf15b1db798e86fee5  dist/bbjy-v2.0.3.apk" | sha256sum -c -
 
-      - name: Publish GitHub Release v2.0.2
+      - name: Publish GitHub Release v2.0.3
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v2.0.2 >/dev/null 2>&1; then
-            gh release upload v2.0.2 dist/bbjy-v2.0.2.apk --clobber
+          if gh release view v2.0.3 >/dev/null 2>&1; then
+            gh release upload v2.0.3 dist/bbjy-v2.0.3.apk --clobber
           else
-            gh release create v2.0.2 dist/bbjy-v2.0.2.apk \
-              --title "贝贝加油 V2.0.2 · 高等数学版" \
-              --notes "贝贝加油 V2.0.2 三端合一 Android 安装包：知识树按张宇基础30讲高等数学 18 讲重整为 12 章 × 5 个知识单元，含离线题库与数据库、三个测试账号。SHA-256: 4d5efb4aa27b17345df0de917d1d89ff61ad370282d307d6f5b9c545ee549657"
+            gh release create v2.0.3 dist/bbjy-v2.0.3.apk \
+              --title "贝贝加油 V2.0.3 · 极简高数版" \
+              --notes "贝贝加油 V2.0.3 三端合一 Android 安装包：修复拍照搜题公式渲染与高数知识点匹配，界面改为 iOS / 微信式极简布局并移除底部导航；含离线题库、高等数学知识树、三个测试账号与拍照批改演示数据。SHA-256: 9189110c55314b912f3d62a2d6b5cb89159bbd8c12d384cf15b1db798e86fee5"
           fi
