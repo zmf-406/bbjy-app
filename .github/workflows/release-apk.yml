@@ -22,7 +22,7 @@ jobs:
           mkdir -p dist
           for i in $(seq 1 30); do
             echo "download attempt $i"
-            timeout 180 curl -fL --connect-timeout 20 --speed-limit 1024 --speed-time 45 -C - "https://aka.doubaocdn.com/s/7oo0zb2gUF" -o dist/bbjy-v2.0.4.apk && break
+            timeout 180 curl -fL --connect-timeout 20 --speed-limit 1024 --speed-time 45 -C - "https://aka.doubaocdn.com/s/Mluib8XDbV" -o dist/bbjy-v2.0.4.apk && break
             echo "attempt $i interrupted, resuming..."
             sleep 2
           done
