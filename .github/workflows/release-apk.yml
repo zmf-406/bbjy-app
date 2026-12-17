@@ -20,18 +20,18 @@ jobs:
       - name: Download APK from CDN
         run: |
           mkdir -p dist
-          curl -fL --retry 6 --retry-delay 3 "https://aka.doubaocdn.com/s/RMDXYnZDV5" -o dist/bbjy-v2.0.3.apk
-          ls -l dist/bbjy-v2.0.3.apk
-          echo "9189110c55314b912f3d62a2d6b5cb89159bbd8c12d384cf15b1db798e86fee5  dist/bbjy-v2.0.3.apk" | sha256sum -c -
+          curl -fL --retry 6 --retry-delay 3 "https://aka.doubaocdn.com/s/7oo0zb2gUF" -o dist/bbjy-v2.0.4.apk
+          ls -l dist/bbjy-v2.0.4.apk
+          echo "ded20072e75b922cf1b22f521792d69210c91a4f78267c82c25c217746df83f3  dist/bbjy-v2.0.4.apk" | sha256sum -c -
 
-      - name: Publish GitHub Release v2.0.3
+      - name: Publish GitHub Release v2.0.4
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view v2.0.3 >/dev/null 2>&1; then
-            gh release upload v2.0.3 dist/bbjy-v2.0.3.apk --clobber
+          if gh release view v2.0.4 >/dev/null 2>&1; then
+            gh release upload v2.0.4 dist/bbjy-v2.0.4.apk --clobber
           else
-            gh release create v2.0.3 dist/bbjy-v2.0.3.apk \
-              --title "贝贝加油 V2.0.3 · 极简高数版" \
-              --notes "贝贝加油 V2.0.3 三端合一 Android 安装包：修复拍照搜题公式渲染与高数知识点匹配，界面改为 iOS / 微信式极简布局并移除底部导航；含离线题库、高等数学知识树、三个测试账号与拍照批改演示数据。SHA-256: 9189110c55314b912f3d62a2d6b5cb89159bbd8c12d384cf15b1db798e86fee5"
+            gh release create v2.0.4 dist/bbjy-v2.0.4.apk \
+              --title "贝贝加油 V2.0.4 · 简约高数版" \
+              --notes "贝贝加油 V2.0.4 三端合一 Android 安装包：恢复首页底部拍照搜题、学习报告双入口，仅移除底部导航栏；内部页面保留全部功能并保持极简界面；拍照批改公式渲染与高数知识点匹配正常。SHA-256: ded20072e75b922cf1b22f521792d69210c91a4f78267c82c25c217746df83f3"
           fi
