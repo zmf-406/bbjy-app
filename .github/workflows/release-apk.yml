@@ -20,10 +20,11 @@ jobs:
       - name: Download APK from CDN
         run: |
           mkdir -p dist
-          for i in 1 2 3 4 5 6 7 8; do
+          for i in $(seq 1 30); do
             echo "download attempt $i"
-            curl -fL --retry 6 --retry-delay 3 --retry-all-errors --retry-max-time 300 -C - "https://aka.doubaocdn.com/s/7oo0zb2gUF" -o dist/bbjy-v2.0.4.apk && break
-            sleep 3
+            timeout 180 curl -fL --connect-timeout 20 --speed-limit 1024 --speed-time 45 -C - "https://aka.doubaocdn.com/s/7oo0zb2gUF" -o dist/bbjy-v2.0.4.apk && break
+            echo "attempt $i interrupted, resuming..."
+            sleep 2
           done
           ls -l dist/bbjy-v2.0.4.apk
           echo "ded20072e75b922cf1b22f521792d69210c91a4f78267c82c25c217746df83f3  dist/bbjy-v2.0.4.apk" | sha256sum -c -
